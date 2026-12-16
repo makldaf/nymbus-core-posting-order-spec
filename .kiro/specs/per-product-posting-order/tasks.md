@@ -1,6 +1,6 @@
-# Tasks: Per-Product Posting Order and Nightly Reconciliation
+# Tasks: Per-Product Posting Order for Nymbus Core
 
-Tasks are ordered so each one is independently buildable in Kiro. Each references the requirement numbers it satisfies.
+Written for a Forge squad (Builder, Architect, Shipper). Tasks are ordered so each one is independently buildable in Kiro. Each references the requirement numbers it satisfies.
 
 ---
 
@@ -106,7 +106,7 @@ Tasks are ordered so each one is independently buildable in Kiro. Each reference
 
   - [ ] **17. Pilot: one product at one client, two consecutive nights** [Shipper]
     Satisfies: US-5, AC-5, AC-6
-    With the client, choose one deposit product that currently shows nightly GL drift. Configure the corrected posting sequence effective the first pilot batch date. After each night: confirm the product's reconciliation record shows OK; confirm GL variance on that product dropped to zero; confirm all other products at that client show no change in reconciliation status. If any other product generates a new exception during the pilot, pause and involve the Architect before continuing.
+    With the client, choose one deposit product whose fee depends on that period's interest accrual. Configure its posting sequence effective the first pilot batch date. After each night: confirm the product's reconciliation record shows OK; confirm GL variance on that product stays at zero; confirm all other products at that client show no change in reconciliation status. If any other product generates a new exception during the pilot, pause and involve the Architect before continuing.
 
   - [ ] **18. Staged rollout** [Shipper]
     After both pilot nights pass, enable the feature for all clients. Roll out in cohorts: community banks first, credit unions second, any client with a custom GL integration last. Monitor the exception queue for the first 3 nights of each cohort.

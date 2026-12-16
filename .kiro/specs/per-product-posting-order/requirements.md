@@ -1,6 +1,6 @@
-# Requirements: Per-Product Posting Order and Nightly Reconciliation
+# Requirements: Per-Product Posting Order for Nymbus Core
 
-Each night, the core runs an end-of-day (EOD) batch that posts fees, interest accruals, and reversals to member accounts. When a fee posts before the interest accrual it depends on, the balance it reads is wrong by a few cents. The error is small per account, but it grows every night and shows up as a GL variance the next morning. Fixing the global default would shift balances on products that have no problem. This spec adds a per-product posting sequence setting so only the broken products are changed, and a nightly GL reconciliation check that flags drift before it carries forward.
+Fee-before-accrual ordering is a common end-of-day (EOD) failure in core banking platforms. In many cores, when a fee posts before the interest accrual it depends on, the balance it reads is a few cents off, and the gap grows each night until it shows up as a GL variance. Changing the global order to fix one product shifts balances on products that never had the problem. This spec hardens Nymbus Core against that failure: a per-product posting sequence setting, so a product's order can change without touching the rest, and a nightly GL reconciliation check that catches any drift before it carries forward.
 
 ---
 

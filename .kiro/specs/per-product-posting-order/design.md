@@ -1,10 +1,10 @@
-# Design: Per-Product Posting Order and Nightly Reconciliation
+# Design: Per-Product Posting Order for Nymbus Core
 
 ## Overview
 
-Today the EOD batch applies a single global posting sequence (interest accrual -> fees -> reversals) to every product. When a product's fee logic reads a balance that has not yet accrued interest for the period, the resulting posting is a few cents low, and the GL drifts by that amount each night.
+Assumption: Nymbus Core's EOD batch applies one platform-wide posting sequence (interest accrual -> fees -> reversals) to every product. In cores built that way, a product whose fee logic reads a balance before that period's interest has accrued posts a fee a few cents off, and the GL drifts by that amount each night. This design guards against that failure mode.
 
-This design adds a `ProductPostingSequence` store that the EOD orchestrator reads at batch start. Each product can carry its own ordered list of posting steps, effective-dated so changes land cleanly on a batch boundary. After every batch, a reconciliation engine compares posted totals to GL entries and writes exceptions to an operations queue for any product that is out of balance. No existing product is affected until an administrator explicitly configures a sequence for it.
+It adds a `ProductPostingSequence` store that the EOD orchestrator reads at batch start. Each product can carry its own ordered list of posting steps, effective-dated so changes land cleanly on a batch boundary. After every batch, a reconciliation engine compares posted totals to GL entries and writes exceptions to an operations queue for any product that is out of balance. No existing product is affected until an administrator explicitly configures a sequence for it.
 
 ---
 
@@ -221,5 +221,5 @@ One row per product per batch date, including nights with no gap (AC-13).
 **Pilot gate (Shipper)**
 - Run against one product at one client for two consecutive nightly batches.
 - Confirm zero unexpected reconciliation exceptions.
-- Confirm GL variance on the pilot product drops to zero.
+- Confirm the pilot product's GL variance stays at zero.
 - Confirm all other products show no change in reconciliation status.
